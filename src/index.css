@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-cw {
+  animation: orbit-cw 64s linear infinite;
+}
+
+.orbit-ccw {
+  animation: orbit-cw 64s linear infinite;
+}
+
+.orbit-counter-cw {
+  animation: orbit-ccw 64s linear infinite;
+}
+
+.orbit-counter-ccw {
+  animation: orbit-ccw 64s linear infinite;
+}
+
+.orbit-group:hover .orbit-cw,
+.orbit-group:hover .orbit-ccw,
+.orbit-group:hover .orbit-counter-cw,
+.orbit-group:hover .orbit-counter-ccw {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.marquee-left {
+  animation: marquee-left 38s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-left,
+.marquee-wrap:hover .marquee-right {
+  animation-play-state: paused;
+}

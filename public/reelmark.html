@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reelmark — Captivate Crowds with Snackable Reels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F5F8EF;
+      --green: #08482D;
+      --mint: #DAE7C7;
+      --ink: #101410;
+      --sub: #5E5E61;
+      --u: min(calc(100vw / 1440), calc(100vh / 1080));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+    }
+
+    .frame {
+      position: relative;
+      width: calc(1440 * var(--u));
+      height: calc(1080 * var(--u));
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    /* ── Top Bar ── */
+    .logo {
+      position: absolute;
+      left: calc(37 * var(--u));
+      top: calc(36 * var(--u));
+      display: inline-flex;
+      align-items: center;
+      gap: calc(9 * var(--u));
+      text-decoration: none;
+      color: var(--green);
+      font-weight: 600;
+      font-size: calc(20 * var(--u));
+      letter-spacing: -0.02em;
+    }
+    .logo svg {
+      width: calc(24 * var(--u));
+      height: calc(24 * var(--u));
+      display: block;
+    }
+
+    .nav {
+      position: absolute;
+      left: calc(505 * var(--u));
+      top: calc(38 * var(--u));
+      display: flex;
+      align-items: center;
+      gap: calc(31 * var(--u));
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: calc(16.4 * var(--u));
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      transition: color 0.18s ease;
+    }
+    .nav a:hover {
+      color: var(--green);
+    }
+
+    .btn-login {
+      position: absolute;
+      left: calc(1211 * var(--u));
+      top: calc(29 * var(--u));
+      width: calc(92 * var(--u));
+      height: calc(40 * var(--u));
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: calc(15 * var(--u));
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid rgba(16, 20, 16, 0.06);
+      transition: background 0.18s ease;
+    }
+    .btn-login:hover {
+      background: #EEF2E5;
+    }
+
+    .btn-signup {
+      position: absolute;
+      left: calc(1304 * var(--u));
+      top: calc(29 * var(--u));
+      width: calc(97 * var(--u));
+      height: calc(40 * var(--u));
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: calc(15 * var(--u));
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: opacity 0.18s ease;
+    }
+    .btn-signup:hover {
+      opacity: 0.92;
+    }
+
+    /* ── Badge ── */
+    .badge {
+      position: absolute;
+      left: calc(575 * var(--u));
+      top: calc(115 * var(--u));
+      width: calc(292 * var(--u));
+      height: calc(37 * var(--u));
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: calc(16.6 * var(--u));
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Headline ── */
+    .headline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(176 * var(--u));
+      text-align: center;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: calc(88 * var(--u));
+      line-height: calc(92 * var(--u));
+      color: var(--ink);
+    }
+    .headline .line-1 {
+      display: block;
+      letter-spacing: -0.035em;
+    }
+    .headline .line-2 {
+      display: block;
+      letter-spacing: -0.022em;
+    }
+
+    /* ── Subline ── */
+    .subline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(394 * var(--u));
+      text-align: center;
+      color: var(--sub);
+      font-size: calc(20.8 * var(--u));
+      line-height: calc(32 * var(--u));
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Hand-drawn Notes & Doodles ── */
+    .doodle-slashes {
+      position: absolute;
+      left: calc(263 * var(--u));
+      top: calc(377 * var(--u));
+      width: calc(36 * var(--u));
+      height: calc(34 * var(--u));
+      pointer-events: none;
+    }
+
+    .note-beseen-wrap {
+      position: absolute;
+      left: calc(1196 * var(--u));
+      top: calc(298 * var(--u));
+      width: calc(140 * var(--u));
+      height: calc(170 * var(--u));
+      pointer-events: none;
+    }
+    .note-beseen-text {
+      position: absolute;
+      left: calc(16 * var(--u));
+      top: calc(12 * var(--u));
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      font-size: calc(28 * var(--u));
+      line-height: calc(26 * var(--u));
+      color: var(--green);
+      transform: rotate(16deg);
+      transform-origin: center;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .note-beseen-arrow {
+      position: absolute;
+      left: calc(2 * var(--u));
+      top: calc(74 * var(--u));
+      width: calc(124 * var(--u));
+      height: calc(96 * var(--u));
+    }
+
+    .note-zerocost-wrap {
+      position: absolute;
+      left: calc(504 * var(--u));
+      top: calc(910 * var(--u));
+      width: calc(125 * var(--u));
+      height: calc(92 * var(--u));
+      pointer-events: none;
+    }
+    .note-zerocost-text {
+      position: absolute;
+      left: calc(12 * var(--u));
+      top: calc(30 * var(--u));
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      font-size: calc(28 * var(--u));
+      line-height: calc(28 * var(--u));
+      color: var(--green);
+      transform: rotate(-24deg);
+      transform-origin: center;
+      white-space: nowrap;
+    }
+    .note-zerocost-arrow {
+      position: absolute;
+      left: calc(66 * var(--u));
+      top: calc(2 * var(--u));
+      width: calc(52 * var(--u));
+      height: calc(34 * var(--u));
+    }
+
+    /* ── Curved Video Carousel ── */
+    .carousel-wrap {
+      position: absolute;
+      left: 0;
+      top: calc(490 * var(--u));
+      width: calc(1440 * var(--u));
+      height: calc(400 * var(--u));
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .carousel-wrap.is-dragging {
+      cursor: grabbing;
+    }
+
+    .card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      background: #CFE0BC;
+      will-change: transform, width, height, clip-path;
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .card-poster,
+    .card-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      max-width: none;
+      pointer-events: none;
+      transform-origin: 0 0;
+    }
+
+    .card-video {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .card-video.is-ready {
+      opacity: 1;
+    }
+
+    .play-pill {
+      position: absolute;
+      left: calc(14 * var(--u));
+      bottom: calc(14 * var(--u));
+      width: calc(28 * var(--u));
+      height: calc(28 * var(--u));
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .play-pill svg {
+      width: calc(11 * var(--u));
+      height: calc(11 * var(--u));
+      margin-left: calc(1.5 * var(--u));
+    }
+
+    /* ── CTA Button & Dashed Ring ── */
+    .cta-ring {
+      position: absolute;
+      left: calc(626 * var(--u));
+      top: calc(901 * var(--u));
+      width: calc(190 * var(--u));
+      height: calc(74 * var(--u));
+      border-radius: 999px;
+      border: calc(1.5 * var(--u)) dashed rgba(8, 72, 45, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cta-btn {
+      width: calc(172 * var(--u));
+      height: calc(58 * var(--u));
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: calc(16.5 * var(--u));
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .cta-btn:hover {
+      transform: scale(1.025);
+      opacity: 0.94;
+    }
+
+    /* ── Mobile Layout (<= 820px) ── */
+    @media (max-width: 820px) {
+      :root {
+        --u: calc(100vw / 640);
+      }
+
+      html, body {
+        overflow-y: auto;
+        height: auto;
+        min-height: 100%;
+      }
+
+      .stage {
+        height: auto;
+        min-height: 100vh;
+        align-items: flex-start;
+      }
+
+      .frame {
+        width: 100vw;
+        height: auto;
+        min-height: 100vh;
+        padding: 18px 16px 36px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav,
+      .btn-login,
+      .doodle-slashes,
+      .note-beseen-wrap {
+        display: none;
+      }
+
+      .logo {
+        position: static;
+        align-self: flex-start;
+        font-size: 18px;
+        gap: 7px;
+      }
+      .logo svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .btn-signup {
+        position: absolute;
+        left: auto;
+        right: 16px;
+        top: 14px;
+        width: 88px;
+        height: 36px;
+        font-size: 14px;
+      }
+
+      .badge {
+        position: static;
+        margin-top: 28px;
+        width: auto;
+        height: auto;
+        padding: 7px 16px;
+        font-size: 13px;
+      }
+
+      .headline {
+        position: static;
+        margin-top: 16px;
+        font-size: clamp(38px, 9vw, 56px);
+        line-height: 1.03;
+      }
+
+      .subline {
+        position: static;
+        margin-top: 14px;
+        font-size: 15px;
+        line-height: 1.48;
+        max-width: 340px;
+      }
+      .subline br {
+        display: none;
+      }
+
+      .carousel-wrap {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: 24px;
+        width: 100vw;
+        height: 250px;
+      }
+
+      .play-pill {
+        left: 8px;
+        bottom: 8px;
+        width: 22px;
+        height: 22px;
+      }
+      .play-pill svg {
+        width: 9px;
+        height: 9px;
+      }
+
+      .cta-ring {
+        position: static;
+        margin-top: 26px;
+        width: 180px;
+        height: 68px;
+        border-width: 1.5px;
+      }
+      .cta-btn {
+        width: 164px;
+        height: 52px;
+        font-size: 15px;
+      }
+
+      .note-zerocost-wrap {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: 6px;
+        width: 110px;
+        height: 52px;
+      }
+      .note-zerocost-text {
+        left: 10px;
+        top: 12px;
+        font-size: 22px;
+        line-height: 22px;
+      }
+      .note-zerocost-arrow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="frame" id="frame">
+      <!-- Top Bar -->
+      <a href="#" class="logo" id="anim-nav-logo" aria-label="Reelmark home">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M20 4C11.5 4 5.5 8.5 4 19.5C14.5 18 20 12.5 20 4Z"
+            fill="#08482D"
+          />
+          <path
+            d="M4.5 19.5L15 9"
+            stroke="#F5F8EF"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>Reelmark</span>
+      </a>
+
+      <nav class="nav" id="anim-nav-links" aria-label="Primary">
+        <a href="#brands">Brands</a>
+        <a href="#creators">Creators</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#login" class="btn-login" id="anim-nav-login">Log in</a>
+      <a href="#signup" class="btn-signup" id="anim-nav-signup">Sign up</a>
+
+      <!-- Mint Badge -->
+      <div class="badge" id="anim-badge">Trusted by 120,000+ indie makers</div>
+
+      <!-- Headline -->
+      <h1 class="headline">
+        <span class="line-1" id="anim-h1-1">Captivate Crowds</span>
+        <span class="line-2" id="anim-h1-2">with Snackable Reels</span>
+      </h1>
+
+      <!-- Subline -->
+      <p class="subline" id="anim-subline">
+        Grow your brand with short, snappy product clips by<br />
+        our handpicked video makers. Our crew is ready to<br />
+        lift your next launch higher.
+      </p>
+
+      <!-- "//" Doodle -->
+      <svg class="doodle-slashes" viewBox="0 0 40 38" fill="none" aria-hidden="true">
+        <path
+          class="doodle-stroke"
+          d="M6 31L18 7"
+          stroke="#08482D"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+        <path
+          class="doodle-stroke"
+          d="M19 31L31 7"
+          stroke="#08482D"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <!-- "Be seen with clips" Note + Curving Arrow -->
+      <div class="note-beseen-wrap" aria-hidden="true">
+        <div class="note-beseen-text" id="anim-note-1">
+          Be seen<br />with clips
+        </div>
+        <svg class="note-beseen-arrow" viewBox="0 0 124 96" fill="none">
+          <path
+            class="doodle-stroke"
+            d="M10 12C54 6 108 18 104 46C101 66 84 74 72 80"
+            stroke="#08482D"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <path
+            class="doodle-stroke"
+            d="M78 68L70 81L85 83"
+            stroke="#08482D"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <!-- Curved Video Carousel -->
+      <div class="carousel-wrap" id="carousel" aria-label="Creator reel showcase"></div>
+
+      <!-- CTA Button + Dashed Ring -->
+      <div class="cta-ring" id="anim-cta">
+        <a href="#make-a-reel" class="cta-btn">Make a Reel</a>
+      </div>
+
+      <!-- "Zero cost" Note + Arrow -->
+      <div class="note-zerocost-wrap" aria-hidden="true">
+        <div class="note-zerocost-text" id="anim-note-2">Zero cost</div>
+        <svg class="note-zerocost-arrow" viewBox="0 0 52 34" fill="none">
+          <path
+            class="doodle-stroke"
+            d="M6 12C18 22 32 24 44 21"
+            stroke="#08482D"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          />
+          <path
+            class="doodle-stroke"
+            d="M36 14L46 21L38 28"
+            stroke="#08482D"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const POSTER_SRC =
+        'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7ebb74a-8c8a-4f7e-8f80-55e2d74ecd05.webp';
+      const VIDEO_SRC =
+        'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/04fd3d5f-99d7-476e-98a4-46c08518ffb3.mp4';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const carousel = document.getElementById('carousel');
+
+      const TOTAL_CARDS = 10;
+      const PITCH = 196;
+      const LOOP_LEN = TOTAL_CARDS * PITCH; // 1960u seamless loop
+      const AUTO_SPEED = 50; // 50u per second right -> left
+
+      // 5x2 grid tile order (row-major 0..9)
+      const TILE_INDICES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+      const cards = [];
+      const videos = [];
+
+      // Build 10 cards
+      for (let i = 0; i < TOTAL_CARDS; i++) {
+        const tileIdx = TILE_INDICES[i];
+        const col = tileIdx % 5;
+        const row = Math.floor(tileIdx / 5);
+
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const media = document.createElement('div');
+        media.className = 'card-media';
+
+        const poster = document.createElement('img');
+        poster.className = 'card-poster';
+        poster.src = POSTER_SRC;
+        poster.alt = '';
+        poster.decoding = 'async';
+        media.appendChild(poster);
+
+        let video = null;
+        if (!reducedMotion) {
+          video = document.createElement('video');
+          video.className = 'card-video';
+          video.src = VIDEO_SRC;
+          video.muted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.autoplay = true;
+          video.preload = 'auto';
+          video.addEventListener(
+            'loadeddata',
+            () => {
+              video.classList.add('is-ready');
+              video.play().catch(() => {});
+            },
+            { once: true }
+          );
+          media.appendChild(video);
+          videos.push(video);
+        }
+
+        const playPill = document.createElement('div');
+        playPill.className = 'play-pill';
+        playPill.innerHTML =
+          '<svg viewBox="0 0 12 14" fill="none"><path d="M1.5 1.5L10.5 7L1.5 12.5V1.5Z" fill="#FFFFFF"/></svg>';
+
+        card.appendChild(media);
+        card.appendChild(playPill);
+        carousel.appendChild(card);
+
+        cards.push({ el: card, poster, video, col, row, baseIndex: i });
+      }
+
+      // Sync all 10 videos to the same timestamp
+      if (!reducedMotion && videos.length > 0) {
+        const master = videos[0];
+        setInterval(() => {
+          if (master.readyState < 2) return;
+          const t = master.currentTime;
+          for (let i = 1; i < videos.length; i++) {
+            const v = videos[i];
+            if (v.readyState >= 2 && Math.abs(v.currentTime - t) > 0.14) {
+              v.currentTime = t;
+            }
+          }
+        }, 700);
+      }
+
+      // Rounded quad clip-path helper (15u corners)
+      function roundedQuadPath(w, hL, hR, yOffsetL, yOffsetR, r) {
+        const x0 = 0;
+        const x1 = w;
+        const tlY = yOffsetL;
+        const blY = yOffsetL + hL;
+        const trY = yOffsetR;
+        const brY = yOffsetR + hR;
+
+        const rad = Math.min(r, w * 0.4, Math.min(hL, hR) * 0.4);
+        const slopeTop = (trY - tlY) / w;
+        const slopeBot = (brY - blY) / w;
+
+        return [
+          `M ${x0 + rad} ${tlY + slopeTop * rad}`,
+          `L ${x1 - rad} ${trY - slopeTop * rad}`,
+          `Q ${x1} ${trY} ${x1} ${trY + rad}`,
+          `L ${x1} ${brY - rad}`,
+          `Q ${x1} ${brY} ${x1 - rad} ${brY - slopeBot * rad}`,
+          `L ${x0 + rad} ${blY + slopeBot * rad}`,
+          `Q ${x0} ${blY} ${x0} ${blY - rad}`,
+          `L ${x0} ${tlY + rad}`,
+          `Q ${x0} ${tlY} ${x0 + rad} ${tlY + slopeTop * rad}`,
+          'Z',
+        ].join(' ');
+      }
+
+      // Long-running Web Animations clock
+      const clock = document.documentElement.animate([{ opacity: 1 }, { opacity: 1 }], {
+        duration: 1e9,
+        fill: 'forwards',
+      });
+
+      let dragOffset = 0;
+      let velocity = 0; // in design units / sec
+      let isDragging = false;
+      let lastPointerX = 0;
+      let lastMoveTime = 0;
+      let lastFrameClock = 0;
+
+      function getUnitPx() {
+        if (window.innerWidth <= 820) {
+          return window.innerWidth / 640;
+        }
+        return Math.min(window.innerWidth / 1440, window.innerHeight / 1080);
+      }
+
+      carousel.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        carousel.classList.add('is-dragging');
+        carousel.setPointerCapture(e.pointerId);
+        lastPointerX = e.clientX;
+        lastMoveTime = performance.now();
+        velocity = 0;
+      });
+
+      carousel.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const now = performance.now();
+        const u = getUnitPx();
+        const dxU = (e.clientX - lastPointerX) / u;
+        const dt = Math.max((now - lastMoveTime) / 1000, 0.001);
+
+        dragOffset += dxU;
+        velocity = dxU / dt;
+
+        lastPointerX = e.clientX;
+        lastMoveTime = now;
+      });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        carousel.classList.remove('is-dragging');
+        if (e && carousel.hasPointerCapture(e.pointerId)) {
+          carousel.releasePointerCapture(e.pointerId);
+        }
+      }
+
+      carousel.addEventListener('pointerup', endDrag);
+      carousel.addEventListener('pointercancel', endDrag);
+
+      function renderCarousel() {
+        const nowClock = clock.currentTime || 0;
+        const dt = lastFrameClock ? (nowClock - lastFrameClock) / 1000 : 0;
+        lastFrameClock = nowClock;
+
+        const u = getUnitPx();
+        const isMobile = window.innerWidth <= 820;
+        const scale = isMobile ? 0.62 : 1; // fit 250px band cleanly on <= 820px
+
+        if (!reducedMotion) {
+          if (!isDragging) {
+            dragOffset -= AUTO_SPEED * dt;
+            if (Math.abs(velocity) > 0.5) {
+              dragOffset += velocity * dt;
+              // ~95% velocity decay per second
+              velocity *= Math.pow(0.05, dt);
+            } else {
+              velocity = 0;
+            }
+          }
+        }
+
+        const centerFrameX = isMobile ? 320 / scale : 720;
+        const normSpan = 706;
+        const baseCy = isMobile ? 125 / scale : 687 - 490; // relative to carousel-wrap top (490u)
+
+        for (let i = 0; i < cards.length; i++) {
+          const item = cards[i];
+
+          // Wrap unpushed offset t around centerFrameX within [-LOOP_LEN/2, LOOP_LEN/2)
+          let raw = (item.baseIndex * PITCH + dragOffset) % LOOP_LEN;
+          if (raw < 0) raw += LOOP_LEN;
+          let t = raw - LOOP_LEN / 2;
+
+          // Outward push for edge spacing
+          const tRatio = t / normSpan;
+          const x = 720 + t * (1 + 0.083 * tRatio * tRatio);
+
+          const d = Math.abs(x - 720) / normSpan;
+          const w = 170 + 48 * d * d;
+
+          const xL = x - w / 2;
+          const xR = x + w / 2;
+          const qL = Math.abs(xL - 720) / normSpan;
+          const qR = Math.abs(xR - 720) / normSpan;
+
+          const hL = 280 + 92 * Math.pow(qL, 2.6);
+          const hR = 280 + 92 * Math.pow(qR, 2.6);
+          const maxH = Math.max(hL, hR);
+
+          const cy = 687 - 490 - 12 * d * d;
+          const topY = cy - maxH / 2;
+          const yOffsetL = (maxH - hL) / 2;
+          const yOffsetR = (maxH - hR) / 2;
+
+          const drawX = isMobile ? (x - 720) * scale + 320 - (w * scale) / 2 : xL;
+          const drawY = isMobile ? 125 - (maxH * scale) / 2 : topY;
+
+          const wPx = w * u * scale;
+          const maxHPx = maxH * u * scale;
+          const hLPx = hL * u * scale;
+          const hRPx = hR * u * scale;
+          const yOffLPx = yOffsetL * u * scale;
+          const yOffRPx = yOffsetR * u * scale;
+          const radPx = 15 * u * scale;
+
+          item.el.style.width = `${wPx}px`;
+          item.el.style.height = `${maxHPx}px`;
+          item.el.style.transform = `translate3d(${drawX * u}px, ${drawY * u}px, 0)`;
+          item.el.style.clipPath = `path('${roundedQuadPath(
+            wPx,
+            hLPx,
+            hRPx,
+            yOffLPx,
+            yOffRPx,
+            radPx
+          )}')`;
+
+          // Cover-fit 5x2 grid tile inside card
+          const tileH = Math.max(maxHPx, wPx / 0.7111111);
+          const tileW = tileH * 0.7111111;
+          const gridW = 5 * tileW;
+          const gridH = 2 * tileH;
+          const offX = -item.col * tileW + (wPx - tileW) / 2;
+          const offY = -item.row * tileH + (maxHPx - tileH) / 2;
+
+          item.poster.style.width = `${gridW}px`;
+          item.poster.style.height = `${gridH}px`;
+          item.poster.style.transform = `translate3d(${offX}px, ${offY}px, 0)`;
+
+          if (item.video) {
+            item.video.style.width = `${gridW}px`;
+            item.video.style.height = `${gridH}px`;
+            item.video.style.transform = `translate3d(${offX}px, ${offY}px, 0)`;
+          }
+        }
+
+        requestAnimationFrame(renderCarousel);
+      }
+
+      requestAnimationFrame(renderCarousel);
+
+      // ── One-Time Web Animations Entrance ──
+      if (!reducedMotion) {
+        const easeOut = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+        ['#anim-nav-logo', '#anim-nav-links', '#anim-nav-login', '#anim-nav-signup'].forEach(
+          (sel, idx) => {
+            const el = document.querySelector(sel);
+            if (!el) return;
+            el.animate(
+              [
+                { opacity: 0, transform: 'translateY(-14px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              { duration: 480, delay: idx * 45, easing: easeOut, fill: 'both' }
+            );
+          }
+        );
+
+        document.getElementById('anim-badge')?.animate(
+          [
+            { opacity: 0, transform: 'scale(0.88)' },
+            { opacity: 1, transform: 'scale(1)' },
+          ],
+          { duration: 420, delay: 160, easing: easeOut, fill: 'both' }
+        );
+
+        document.getElementById('anim-h1-1')?.animate(
+          [
+            { opacity: 0, filter: 'blur(10px)', transform: 'translateY(18px)' },
+            { opacity: 1, filter: 'blur(0px)', transform: 'translateY(0)' },
+          ],
+          { duration: 560, delay: 230, easing: easeOut, fill: 'both' }
+        );
+
+        document.getElementById('anim-h1-2')?.animate(
+          [
+            { opacity: 0, filter: 'blur(10px)', transform: 'translateY(18px)' },
+            { opacity: 1, filter: 'blur(0px)', transform: 'translateY(0)' },
+          ],
+          { duration: 560, delay: 320, easing: easeOut, fill: 'both' }
+        );
+
+        document.getElementById('anim-subline')?.animate(
+          [
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { duration: 520, delay: 420, easing: easeOut, fill: 'both' }
+        );
+
+        carousel.animate(
+          [
+            { opacity: 0, transform: 'translateY(28px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { duration: 640, delay: 500, easing: easeOut, fill: 'both' }
+        );
+
+        document.getElementById('anim-cta')?.animate(
+          [
+            { opacity: 0, transform: 'scale(0.9)' },
+            { opacity: 1, transform: 'scale(1)' },
+          ],
+          { duration: 460, delay: 620, easing: easeOut, fill: 'both' }
+        );
+
+        document.querySelectorAll('.doodle-stroke').forEach((path, idx) => {
+          const len = path.getTotalLength ? path.getTotalLength() : 120;
+          path.style.strokeDasharray = `${len}`;
+          path.style.strokeDashoffset = `${len}`;
+          path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], {
+            duration: 550,
+            delay: 700 + idx * 90,
+            easing: easeOut,
+            fill: 'forwards',
+          });
+        });
+
+        ['#anim-note-1', '#anim-note-2'].forEach((sel, idx) => {
+          document.querySelector(sel)?.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 450,
+            delay: 760 + idx * 120,
+            easing: 'ease-out',
+            fill: 'both',
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
