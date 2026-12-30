@@ -2,52 +2,29 @@ import { useState, useEffect, useCallback } from 'react';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import EngineeredSection from './components/EngineeredSection';
-import HomeSections from './components/HomeSections';
-import Footer from './components/Footer';
+import Navbar from './components/Navbar/Navbar';
+import Footer from './components/Footer/Footer';
+import { ROUTE_TITLES } from './components/data';
 
-import WorkPage from './pages/WorkPage';
-import CaseStudyPage from './pages/CaseStudyPage';
-import ServicesPage from './pages/ServicesPage';
-import ProcessPage from './pages/ProcessPage';
-import PricingPage from './pages/PricingPage';
-import AboutPage from './pages/AboutPage';
-import CareersPage from './pages/CareersPage';
-import BlogPage from './pages/BlogPage';
-import LoginPage from './pages/LoginPage';
-import SignupPage from './pages/SignupPage';
-import ArchitecturePage from './pages/ArchitecturePage';
-import ContactPage from './pages/ContactPage';
-import GoogleAdsPage from './pages/GoogleAdsPage';
-import MetaAdsPage from './pages/MetaAdsPage';
-import ServiceDetailPage from './pages/ServiceDetailPage';
-import { SERVICE_PAGES_BY_PATH } from './data/servicePagesData';
-import PrivacyPage from './pages/PrivacyPage';
-import TermsPage from './pages/TermsPage';
-import RefundPage from './pages/RefundPage';
-
-const ROUTE_TITLES = {
-  '/': 'Maha Digital Hub — Custom Websites, E-Commerce & Startup MVPs',
-  '/work': 'Concept Work | Maha Digital Hub',
-  '/case-study': 'Éloraine de Lys Case Study | Maha Digital Hub',
-  '/services': 'Services | Maha Digital Hub',
-  '/services/google-ads': 'Google Ads Agency in Hyderabad | Maha Digital Hub',
-  '/services/meta-ads': 'Meta Ads (Facebook & Instagram) Agency in Hyderabad | Maha Digital Hub',
-  '/process': 'Process | Maha Digital Hub',
-  '/pricing': 'Pricing | Maha Digital Hub',
-  '/about': 'About | Maha Digital Hub',
-  '/careers': 'Careers | Maha Digital Hub',
-  '/blog': 'Blog | Maha Digital Hub',
-  '/login': 'Log in | Maha Digital Hub',
-  '/signup': 'Sign up | Maha Digital Hub',
-  '/architecture': 'How I Build | Maha Digital Hub',
-  '/contact': 'Start a Project | Maha Digital Hub',
-  '/privacy': 'Privacy Policy | Maha Digital Hub',
-  '/terms': 'Terms of Service | Maha Digital Hub',
-  '/refund': 'Refund Policy | Maha Digital Hub',
-};
+import HomePage from './components/HomePage/HomePage';
+import AboutPage from './components/AboutPage/AboutPage';
+import ServicesPage from './components/ServicesPage/ServicesPage';
+import GoogleAdsPage from './components/ServicesPage/GoogleAdsPage';
+import MetaAdsPage from './components/ServicesPage/MetaAdsPage';
+import ServiceDetailPage from './components/ServicesPage/ServiceDetailPage';
+import { SERVICE_PAGES_BY_PATH } from './components/ServicesPage/data';
+import WorkPage from './components/PortfolioPage/WorkPage';
+import CaseStudyPage from './components/PortfolioPage/CaseStudyPage';
+import ProcessPage from './components/ProcessPage/ProcessPage';
+import ArchitecturePage from './components/ProcessPage/ArchitecturePage';
+import CareersPage from './components/CareersPage/CareersPage';
+import BlogPage from './components/BlogPage/BlogPage';
+import ContactPage from './components/ContactPage/ContactPage';
+import LoginPage from './components/AuthPage/LoginPage';
+import SignupPage from './components/AuthPage/SignupPage';
+import PrivacyPage from './components/LegalPage/PrivacyPage';
+import TermsPage from './components/LegalPage/TermsPage';
+import RefundPage from './components/LegalPage/RefundPage';
 
 function parseRoute() {
   const pathname = (window.location.pathname || '/').toLowerCase();
@@ -71,7 +48,7 @@ function App() {
     document.title =
       ROUTE_TITLES[route.path] ||
       SERVICE_PAGES_BY_PATH[route.path]?.title ||
-      'Maha Digital Hub — Custom Websites, E-Commerce & Startup MVPs';
+      'Maha Digital Hub — Custom Websites, E-Commerce & Digital Marketing';
   }, [route.path]);
 
   useEffect(() => {
@@ -105,6 +82,7 @@ function App() {
       case '/case-study':
         return <CaseStudyPage onNavigate={navigate} />;
       case '/services':
+      case '/pricing':
         return <ServicesPage onNavigate={navigate} />;
       case '/services/google-ads':
         return <GoogleAdsPage onNavigate={navigate} />;
@@ -112,8 +90,6 @@ function App() {
         return <MetaAdsPage onNavigate={navigate} />;
       case '/process':
         return <ProcessPage onNavigate={navigate} />;
-      case '/pricing':
-        return <PricingPage onNavigate={navigate} />;
       case '/about':
         return <AboutPage onNavigate={navigate} />;
       case '/careers':
@@ -141,13 +117,7 @@ function App() {
         if (SERVICE_PAGES_BY_PATH[route.path]) {
           return <ServiceDetailPage path={route.path} onNavigate={navigate} />;
         }
-        return (
-          <>
-            <Hero onNavigate={navigate} />
-            <EngineeredSection />
-            <HomeSections onNavigate={navigate} />
-          </>
-        );
+        return <HomePage onNavigate={navigate} />;
     }
   };
 
